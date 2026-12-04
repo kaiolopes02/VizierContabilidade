@@ -1,7 +1,10 @@
+# Sem upgrade-insecure-requests: em HTTP na LAN ele reescreve CSS/JS para HTTPS e o celular recebe so o HTML.
+# Producao depende de Cloudflare "Always Use HTTPS" + HSTS.
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://hcaptcha.com https://*.hcaptcha.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.web3forms.com https://hcaptcha.com https://*.hcaptcha.com; object-src 'none'; frame-ancestors 'none'; frame-src https://hcaptcha.com https://*.hcaptcha.com; base-uri 'self'; form-action 'self' https://api.web3forms.com; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://hcaptcha.com https://*.hcaptcha.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.web3forms.com https://hcaptcha.com https://*.hcaptcha.com; media-src 'self'; manifest-src 'self'; worker-src 'none'; object-src 'none'; frame-ancestors 'none'; frame-src https://hcaptcha.com https://*.hcaptcha.com; base-uri 'self'; form-action 'self' https://api.web3forms.com
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
+  X-Permitted-Cross-Domain-Policies: none
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), microphone=(), payment=(), usb=()
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
@@ -11,6 +14,14 @@
 # Imagens e fontes: imutaveis por 1 ano. Renomeie o arquivo ao trocar o conteudo.
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
+
+# HTML: sempre revalida, para deploy refletir na hora.
+/pages/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Arquivo de seguranca: revalida em 1 dia.
+/.well-known/security.txt
+  Cache-Control: public, max-age=86400
 
 /js/*
   Cache-Control: public, max-age=3600, must-revalidate

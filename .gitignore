@@ -6,3 +6,5 @@ node_modules/
 .agents/
 security-audit-out/
 .dev.vars
+.audit/
+.playwright-mcp/

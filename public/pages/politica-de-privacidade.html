@@ -3,23 +3,72 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preload" href="/assets/fonts/newsreader-sub.woff2" as="font" type="font/woff2" crossorigin>
     <meta name="theme-color" content="#022742">
     <meta name="description" content="Política de Privacidade da Vizier Contabilidade. Conheça como protegemos seus dados pessoais de acordo com a LGPD." data-i18n-content="meta.privacidade.desc">
     <meta property="og:title" content="Política de Privacidade | Vizier Contabilidade">
     <meta property="og:description" content="Política de Privacidade da Vizier Contabilidade. Conheça como protegemos seus dados pessoais de acordo com a LGPD.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.viziercontabilidade.com.br/pages/politica-de-privacidade">
-    <meta property="og:image" content="https://www.viziercontabilidade.com.br/assets/images/Vizier.png">
+    <meta property="og:image" content="https://www.viziercontabilidade.com.br/assets/images/og-vizier.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Vizier Contabilidade - contabilidade digital com atendimento humano">
     <link rel="canonical" href="https://www.viziercontabilidade.com.br/pages/politica-de-privacidade">
-    <link rel="stylesheet" href="/css/main.css?v=8">
+    <link rel="stylesheet" href="/css/main.css?v=19">
+    <script src="/js/lang-boot.js?v=1"></script>
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
     <title data-i18n="meta.privacidade.title">Política de Privacidade | Vizier Contabilidade</title>
     <noscript><style>.animate{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
-    <main id="main">
-        <section class="hero" style="min-height:40vh; padding-top:120px;" aria-label="Banner Política de Privacidade" data-i18n-aria-label="priv.banner">
+    <a href="#main" class="skip-link" data-i18n="common.pularConteudo">Pular para o conteúdo principal</a>
+    <header class="header" id="header" role="banner">
+      <div class="container header-inner">
+        <a href="/" class="logo" aria-label="Vizier Contabilidade - Página inicial" data-i18n-aria-label="nav.paginaInicial">
+          <img src="/assets/images/logo-80.png" srcset="/assets/images/logo-40.png 1x, /assets/images/logo-80.png 2x" alt="" width="40" height="40" decoding="async">
+          <span class="logo-word">Vizier<span class="logo-dot">.</span></span>
+        </a>
+        <nav class="nav-desktop" aria-label="Navegação principal" data-i18n-aria-label="nav.navPrincipal">
+          <a href="/#servicos" data-i18n="nav.servicos">Serviços</a>
+          <a href="/#sobre" data-i18n="nav.sobre">Sobre</a>
+          <a href="/#processo" data-i18n="nav.processo">Processo</a>
+          <a href="/#planos" data-i18n="nav.planos">Planos</a>
+          <a href="/pages/faq" data-i18n="nav.faq">FAQ</a>
+        </nav>
+        <div class="nav-cta">
+          <select class="lang-select" data-lang-select aria-label="Idioma" data-i18n-aria-label="nav.idioma">
+      <option value="pt-BR">Português</option>
+      <option value="en-US">English</option>
+      <option value="es">Español</option>
+          </select>
+          <a href="https://api.whatsapp.com/send?phone=5511997965024&text=Olá! Vim pelo site e gostaria de um orçamento.&utm_source=site&utm_medium=cta&utm_campaign=orcamento" class="btn btn-whatsapp btn-sm" target="_blank" rel="noopener noreferrer" data-i18n="common.whatsapp" data-wa-msg="wa.orcamento">WhatsApp</a>
+          <button type="button" class="btn btn-primary btn-sm" data-modal="orcamento" data-i18n="common.solicitarOrcamento">Solicitar Orçamento</button>
+        </div>
+        <button type="button" class="mobile-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-mobile" data-i18n-aria-label="nav.abrirMenu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </header>
+    <nav class="nav-mobile" id="nav-mobile" aria-label="Menu mobile" data-i18n-aria-label="nav.menuMobile">
+      <a href="/#servicos" data-i18n="nav.servicos">Serviços</a>
+      <a href="/#sobre" data-i18n="nav.sobre">Sobre</a>
+      <a href="/#processo" data-i18n="nav.processo">Processo</a>
+      <a href="/#planos" data-i18n="nav.planos">Planos</a>
+      <a href="/pages/faq" data-i18n="nav.faq">FAQ</a>
+      <a href="/pages/troque-de-contador" data-i18n="nav.troqueContador">Troque de Contador</a>
+      <a href="https://instagram.com/vizier.ec" target="_blank" rel="noopener noreferrer" data-i18n="nav.instagram">Instagram</a>
+      <select class="lang-select lang-select-mobile" data-lang-select aria-label="Idioma" data-i18n-aria-label="nav.idioma">
+      <option value="pt-BR">Português</option>
+      <option value="en-US">English</option>
+      <option value="es">Español</option>
+      </select>
+      <a href="https://api.whatsapp.com/send?phone=5511997965024&text=Olá! Vim pelo site e gostaria de um orçamento.&utm_source=site&utm_medium=cta&utm_campaign=orcamento" class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer" data-i18n="common.falarWhatsapp" data-wa-msg="wa.orcamento">Falar no WhatsApp</a>
+      <button type="button" class="btn btn-primary" data-modal="orcamento" data-i18n="common.solicitarOrcamento">Solicitar Orçamento</button>
+    </nav>
+    <main id="main" tabindex="-1">
+        <section class="hero" aria-label="Banner Política de Privacidade" data-i18n-aria-label="priv.banner">
             <div class="container">
                 <div class="hero-content text-center">
                     <h1 class="hero-title" data-i18n="privh1">Política de Privacidade</h1>
@@ -28,70 +77,182 @@
             </div>
         </section>
 
-        <section class="section" style="max-width:800px; margin:0 auto;">
+        <section class="section page-narrow">
             <div class="container">
-                <article style="line-height:1.8; color:var(--text-secondary);">
-                    <p data-i18n="legal.disclaimer" data-i18n-non-pt hidden style="padding:1rem 1.25rem; margin:0 0 1.5rem; background:var(--neutral-light); border-left:4px solid var(--primary); font-size:0.95rem;">A versão em português deste documento é a versão oficial e prevalece em caso de divergência.</p>
-                    <h2 style="color:var(--text-primary); margin:2rem 0 1rem;" data-i18n="privheading1">1. Introdução</h2>
-                    <p data-i18n="privtext1">A Vizier Contabilidade Empresarial, em conformidade com a Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018 - LGPD), se compromete a proteger a privacidade e os dados pessoais de todos os usuários do nosso site e serviços.</p>
+                <article class="legal-body">
+                    <p data-i18n="legal.disclaimer" data-i18n-non-pt hidden class="legal-note">A versão em português deste documento é a versão oficial e prevalece em caso de divergência.</p>
 
-                    <h2 style="color:var(--text-primary); margin:2rem 0 1rem;" data-i18n="privheading2">2. Dados Coletados</h2>
-                    <p data-i18n="privtext2">Coletamos apenas os dados necessários para a prestação dos nossos serviços:</p>
-                    <ul style="margin:1rem 0; padding-left:1.5rem; list-style:disc;">
-                        <li data-i18n="privitem1">Nome completo</li>
-                        <li data-i18n="privitem2">E-mail</li>
-                        <li data-i18n="privitem3">Telefone/WhatsApp</li>
-                        <li data-i18n="privitem4">CNPJ da empresa (quando aplicável)</li>
-                        <li data-i18n="privitem5">Dados da empresa (tipo, regime tributário)</li>
-                        <li data-i18n="privitem6">Dados de navegação (cookies essenciais)</li>
+                    <h2 data-i18n="lgpd.priv.h1">1. Controlador e contato</h2>
+                    <p data-i18n="lgpd.priv.p1">A controladora dos dados pessoais tratados neste site é a VIZIER CONTABILIDADE EMPRESARIAL LTDA, CNPJ 60.979.676/0001-09, microempresa (ME), com sede na Av. Paulista, 91, conj. 905, Bela Vista, São Paulo/SP, CEP 01311-000. O canal de privacidade é o e-mail e o telefone indicados na seção 12; use o assunto "Privacidade/LGPD".</p>
+                    <p data-i18n="lgpd.priv.p1a">A Vizier é microempresa e, nos termos da Resolução CD/ANPD nº 2/2022, não indicou encarregado de dados. O canal da seção 12 atende aos titulares e à ANPD. Se a empresa deixar de se enquadrar como agente de pequeno porte, indicará encarregado e atualizará esta política.</p>
+
+                    <h2 data-i18n="lgpd.priv.h2">2. Dados pessoais tratados</h2>
+                    <p data-i18n="lgpd.priv.p2">Tratamos apenas os dados necessários para responder solicitações e prestar serviços:</p>
+                    <ul class="legal-list">
+                        <li data-i18n="lgpd.priv.data1">Nome completo</li>
+                        <li data-i18n="lgpd.priv.data2">E-mail</li>
+                        <li data-i18n="lgpd.priv.data3">Telefone/WhatsApp</li>
+                        <li data-i18n="lgpd.priv.data4">Empresa, CNPJ e contador atual, quando aplicável</li>
+                        <li data-i18n="lgpd.priv.data5">Tipo de empresa e serviço de interesse</li>
+                        <li data-i18n="lgpd.priv.data6">Mensagem enviada</li>
+                        <li data-i18n="lgpd.priv.data7">Preferência de idioma</li>
+                        <li data-i18n="lgpd.priv.data8">Data e hora do consentimento</li>
+                        <li data-i18n="lgpd.priv.data9">Registros técnicos de acesso (IP, navegador, dispositivo e páginas acessadas), gerados pela hospedagem e segurança</li>
                     </ul>
+                    <p data-i18n="lgpd.priv.p2a">Não solicitamos CPF, dados bancários, dados de saúde ou outros dados sensíveis. Não envie dados sensíveis ou de terceiros sem necessidade.</p>
 
-                    <h2 style="color:var(--text-primary); margin:2rem 0 1rem;" data-i18n="privheading3">3. Finalidade do Tratamento</h2>
-                    <p data-i18n="privtext3">Seus dados são utilizados exclusivamente para:</p>
-                    <ul style="margin:1rem 0; padding-left:1.5rem; list-style:disc;">
-                        <li data-i18n="privitem7">Entrar em contato sobre orçamentos e serviços solicitados</li>
-                        <li data-i18n="privitem8">Prestar os serviços contratados</li>
-                        <li data-i18n="privitem9">Enviar comunicações sobre obrigações fiscais e contábeis</li>
-                        <li data-i18n="privitem10">Melhorar nossos serviços e atendimento</li>
+                    <h2 data-i18n="lgpd.priv.h3">3. Finalidades e bases legais</h2>
+                    <p data-i18n="lgpd.priv.p3">Cada tratamento tem uma finalidade e uma base legal:</p>
+                    <ul class="legal-list">
+                        <li data-i18n="lgpd.priv.purpose1">Responder orçamento e contato: consentimento (Art. 7º, I) e procedimentos preliminares ao contrato (Art. 7º, V).</li>
+                        <li data-i18n="lgpd.priv.purpose2">Prestar serviços contratados e emitir documentos: execução de contrato (Art. 7º, V) e cumprimento de obrigação legal (Art. 7º, II).</li>
+                        <li data-i18n="lgpd.priv.purpose3">Comunicações sobre obrigações fiscais e contábeis: contrato e obrigação legal; marketing somente com consentimento ou legítimo interesse com opt-out.</li>
+                        <li data-i18n="lgpd.priv.purpose4">Segurança, prevenção a fraude e spam (Cloudflare/hCaptcha): legítimo interesse (Art. 7º, IX).</li>
+                        <li data-i18n="lgpd.priv.purpose5">Melhorar o site e o atendimento: legítimo interesse, com dados agregados ou retorno do próprio titular.</li>
+                        <li data-i18n="lgpd.priv.purpose6">Exercer direitos e defender a Vizier: exercício regular de direitos (Art. 7º, VI).</li>
                     </ul>
+                    <p data-i18n="lgpd.priv.p3a">Quando o consentimento for a base, ele pode ser revogado a qualquer momento pelo canal de privacidade, sem afetar tratamentos anteriores.</p>
 
-                    <h2 style="color:var(--text-primary); margin:2rem 0 1rem;" data-i18n="privheading4">4. Compartilhamento de Dados</h2>
-                    <p data-i18n="privtext4">Não vendemos, alugamos nem compartilhamos seus dados pessoais com terceiros, exceto quando necessário para:</p>
-                    <ul style="margin:1rem 0; padding-left:1.5rem; list-style:disc;">
-                        <li data-i18n="privitem11">Cumprimento de obrigações legais</li>
-                        <li data-i18n="privitem12">Proteção dos direitos da Vizier</li>
-                        <li data-i18n="privitem13">Prestação dos serviços contratados (ex: emissão de notas fiscais junto à prefeitura)</li>
+                    <h2 data-i18n="lgpd.priv.h4">4. Compartilhamento e operadores</h2>
+                    <p data-i18n="lgpd.priv.p4">Não vendemos nem alugamos dados pessoais. Compartilhamos apenas com operadores necessários:</p>
+                    <ul class="legal-list">
+                        <li><span data-i18n="lgpd.priv.share1">Web3Forms — recebe o formulário e entrega por e-mail; pode usar infraestrutura fora do Brasil.</span> <a href="https://web3forms.com/privacy" target="_blank" rel="noopener noreferrer">Política</a> · <a href="https://web3forms.com/dpa" target="_blank" rel="noopener noreferrer">DPA</a></li>
+                        <li><span data-i18n="lgpd.priv.share2">Cloudflare — hospedagem, CDN, segurança e proteção contra bots.</span> <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Política</a></li>
+                        <li><span data-i18n="lgpd.priv.share3">hCaptcha (Intuition Machines, Inc.) — verificação anti-bot no formulário.</span> <a href="https://www.hcaptcha.com/privacy" target="_blank" rel="noopener noreferrer">Política</a> · <a href="https://www.hcaptcha.com/terms" target="_blank" rel="noopener noreferrer">Termos</a></li>
+                        <li data-i18n="lgpd.priv.share4">WhatsApp/Meta — somente se você clicar no botão e sair do site; passa a valer a política do WhatsApp.</li>
+                        <li data-i18n="lgpd.priv.share5">Autoridades públicas — quando houver obrigação legal ou ordem válida.</li>
                     </ul>
-                    <p data-i18n="privtext4a">Provedores que tratam dados em nosso nome: Web3Forms (envio do formulário de contato por e-mail) e Cloudflare (hospedagem e proteção do site). Esses provedores podem processar dados fora do Brasil, com cláusulas contratuais de proteção. O formulário também utiliza o hCaptcha, serviço anti-bot fornecido pela Intuition Machines, Inc. para prevenir spam e envios automatizados. O hCaptcha pode coletar dados técnicos, como endereço IP, informações do navegador e dispositivo e interações com o desafio de segurança, para verificar se a solicitação foi feita por uma pessoa. O hCaptcha também pode processar dados fora do Brasil, conforme sua Política de Privacidade e seus Termos de Uso. Os dados enviados pelo formulário são mantidos pelo tempo necessário ao atendimento e excluídos mediante solicitação.</p>
+                    <p data-i18n="lgpd.priv.p4a">O hCaptcha pode coletar endereço IP, informações do navegador e dispositivo e interações com o desafio de segurança para verificar se a solicitação foi feita por uma pessoa.</p>
 
-                    <h2 style="color:var(--text-primary); margin:2rem 0 1rem;" data-i18n="privheading5">5. Segurança</h2>
-                    <p data-i18n="privtext5">Adotamos medidas técnicas e administrativas para proteger seus dados contra acesso não autorizado, alteração, divulgação ou destruição. Utilizamos criptografia TLS 1.3, firewalls e monitoramento contínuo.</p>
+                    <h2 data-i18n="lgpd.priv.h5">5. Transferência internacional</h2>
+                    <p data-i18n="lgpd.priv.p5">Web3Forms, Cloudflare e hCaptcha podem tratar dados fora do Brasil, inclusive nos Estados Unidos, na Índia e em outros países onde mantêm infraestrutura. A transferência observa o Art. 33 da LGPD e os instrumentos contratuais e de segurança disponibilizados por cada operador. Você pode solicitar informações sobre os instrumentos aplicáveis pelo canal de privacidade.</p>
 
-                    <h2 style="color:var(--text-primary); margin:2rem 0 1rem;" data-i18n="privheading6">6. Seus Direitos (LGPD)</h2>
-                    <p data-i18n="privtext6">Você tem direito a:</p>
-                    <ul style="margin:1rem 0; padding-left:1.5rem; list-style:disc;">
-                        <li data-i18n="privitem14">Acessar seus dados pessoais</li>
-                        <li data-i18n="privitem15">Corrigir dados incompletos ou desatualizados</li>
-                        <li data-i18n="privitem16">Solicitar a exclusão de seus dados</li>
-                        <li data-i18n="privitem17">Revogar consentimento a qualquer momento</li>
-                        <li data-i18n="privitem18">Solicitar portabilidade dos dados</li>
+                    <h2 data-i18n="lgpd.priv.h6">6. Por quanto tempo guardamos</h2>
+                    <p data-i18n="lgpd.priv.p6">Mantemos os dados apenas pelo prazo necessário:</p>
+                    <ul class="legal-list">
+                        <li data-i18n="lgpd.priv.ret1">Solicitações de orçamento: até 12 meses após o último contato, salvo contratação ou obrigação legal.</li>
+                        <li data-i18n="lgpd.priv.ret2">Clientes e documentos contábeis, fiscais e trabalhistas: durante o contrato e pelos prazos legais aplicáveis, em regra 5 anos para documentos fiscais e 5 anos durante o contrato mais 2 anos após a rescisão para documentos trabalhistas, inclusive para cumprir obrigações legais e defender direitos.</li>
+                        <li data-i18n="lgpd.priv.ret3">Registros de acesso e segurança: até 6 meses, salvo investigação, incidente ou obrigação legal.</li>
+                        <li data-i18n="lgpd.priv.ret4">Registro de consentimento: enquanto o consentimento estiver válido e pelo prazo necessário para comprovar conformidade.</li>
+                        <li data-i18n="lgpd.priv.ret5">Provedores: conforme as políticas e prazos de Web3Forms, Cloudflare e hCaptcha; quando possível, configuramos o menor prazo.</li>
                     </ul>
+                    <p data-i18n="lgpd.priv.p6a">Encerrados os prazos, os dados são eliminados ou anonimizados, ressalvadas as hipóteses legais de conservação.</p>
 
-                    <h2 style="color:var(--text-primary); margin:2rem 0 1rem;" data-i18n="privheading7">7. Cookies</h2>
-                    <p data-i18n="privtext7">Utilizamos apenas cookies essenciais para o funcionamento do site. Não utilizamos cookies de rastreamento ou publicidade sem seu consentimento explícito.</p>
+                    <h2 data-i18n="lgpd.priv.h7">7. Seus direitos</h2>
+                    <p data-i18n="lgpd.priv.p7">Nos termos do Art. 18 da LGPD, você pode solicitar:</p>
+                    <ul class="legal-list">
+                        <li data-i18n="lgpd.priv.right1">Confirmação da existência de tratamento</li>
+                        <li data-i18n="lgpd.priv.right2">Acesso aos seus dados</li>
+                        <li data-i18n="lgpd.priv.right3">Correção de dados incompletos ou desatualizados</li>
+                        <li data-i18n="lgpd.priv.right4">Anonimização, bloqueio ou eliminação de dados desnecessários, excessivos ou tratados em desconformidade</li>
+                        <li data-i18n="lgpd.priv.right5">Portabilidade, quando regulamentada</li>
+                        <li data-i18n="lgpd.priv.right6">Eliminação de dados tratados com consentimento</li>
+                        <li data-i18n="lgpd.priv.right7">Informação sobre compartilhamento</li>
+                        <li data-i18n="lgpd.priv.right8">Informação sobre a possibilidade de não consentir e suas consequências</li>
+                        <li data-i18n="lgpd.priv.right9">Revogação do consentimento</li>
+                    </ul>
+                    <p data-i18n="lgpd.priv.p7a">Você também pode solicitar a revisão de decisões automatizadas (Art. 20). A Vizier não toma decisões automatizadas com impacto jurídico sobre titulares.</p>
+                    <p data-i18n="lgpd.priv.p7b">Como exercer: envie e-mail para o canal da seção 12 com o assunto "Privacidade/LGPD", informando nome e pedido. Podemos pedir confirmação de identidade para evitar acesso indevido. Responderemos em até 15 dias (Art. 19).</p>
+                    <p><span data-i18n="lgpd.priv.p7c">Se entender que o pedido não foi atendido, você pode reclamar à</span> <a href="https://www.gov.br/anpd" target="_blank" rel="noopener noreferrer">ANPD</a>.</p>
 
-                    <h2 style="color:var(--text-primary); margin:2rem 0 1rem;" data-i18n="privheading8">8. Contato</h2>
-                    <p data-i18n="privtext8">Para exercer seus direitos ou esclarecer dúvidas sobre esta política, entre em contato:</p>
-                    <p><strong data-i18n="legal.email">E-mail:</strong> contato@viziercontabilidade.com.br<br>
+                    <h2 id="cookies" data-i18n="lgpd.priv.h8">8. Cookies e armazenamento local</h2>
+                    <p data-i18n="lgpd.priv.p8">Usamos apenas recursos essenciais. Não usamos cookies de análise, publicidade, perfilamento ou rastreamento entre sites.</p>
+                    <div class="legal-table-wrap">
+                        <table class="legal-table">
+                            <thead>
+                                <tr><th data-i18n="lgpd.priv.colName">Nome</th><th data-i18n="lgpd.priv.colPurpose">Finalidade</th><th data-i18n="lgpd.priv.colDuration">Duração</th><th data-i18n="lgpd.priv.colProvider">Fornecedor</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><code>vizier.lang</code></td><td data-i18n="lgpd.priv.cookie1">Lembrar o idioma escolhido</td><td data-i18n="lgpd.priv.cookie1d">Até você limpar o navegador</td><td>Vizier</td></tr>
+                                <tr><td><code>vizier_cookie_consent</code></td><td data-i18n="lgpd.priv.cookie2">Registrar este aviso e sua versão</td><td data-i18n="lgpd.priv.cookie2d">Até você limpar ou a política mudar</td><td>Vizier</td></tr>
+                                <tr><td><code>__cf_bm</code></td><td data-i18n="lgpd.priv.cookie3">Segurança e proteção contra bots</td><td data-i18n="lgpd.priv.cookie3d">30 minutos de inatividade</td><td>Cloudflare</td></tr>
+                                <tr><td><code>hmt_id</code></td><td data-i18n="lgpd.priv.cookie4">Verificação anti-bot do hCaptcha</td><td data-i18n="lgpd.priv.cookie4d">Até 30 dias</td><td>Intuition Machines</td></tr>
+                                <tr><td><code>hc_accessibility</code></td><td data-i18n="lgpd.priv.cookie5">Preferências de acessibilidade do hCaptcha</td><td data-i18n="lgpd.priv.cookie5d">Conforme o provedor</td><td>Intuition Machines</td></tr>
+                                <tr><td><code>cf_clearance</code></td><td data-i18n="lgpd.priv.cookie6">Passagem de desafio de segurança</td><td data-i18n="lgpd.priv.cookie6d">30 minutos, configurável</td><td>Cloudflare</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p data-i18n="lgpd.priv.p8a">O banner aparece no primeiro uso e grava sua confirmação. Como não há cookies opcionais, ele não bloqueia a navegação e oferece apenas "Entendi". Se introduzirmos cookies opcionais, o banner passará a permitir aceitar ou recusar antes do carregamento.</p>
+                    <p data-i18n="lgpd.priv.p8b">Você pode limpar cookies e armazenamento local nas configurações do navegador. Isso pode exigir novo aceite e redefinir o idioma.</p>
+
+                    <h2 data-i18n="lgpd.priv.h9">9. Segurança e incidentes</h2>
+                    <p data-i18n="lgpd.priv.p9">Adotamos medidas técnicas e administrativas, como HTTPS/TLS, cabeçalhos de segurança, controle de acesso, minimização de dados e proteção da Cloudflare. Nenhum sistema é totalmente imune; em caso de incidente relevante, a Vizier avalia o risco e comunica a ANPD e os titulares afetados nos prazos legais (Art. 48).</p>
+                    <p data-i18n="lgpd.priv.p9a">Se você identificar vulnerabilidade ou uso indevido, use o canal da seção 12 com o assunto "Segurança".</p>
+
+                    <h2 data-i18n="lgpd.priv.h10">10. Crianças e adolescentes</h2>
+                    <p data-i18n="lgpd.priv.p10">O site é destinado a empresas e profissionais maiores de 18 anos. Não coletamos intencionalmente dados de crianças ou adolescentes. Se identificarmos coleta inadvertida, eliminaremos os dados; responsáveis podem solicitar pelo canal de privacidade (Art. 14).</p>
+
+                    <h2 data-i18n="lgpd.priv.h11">11. Alterações desta política</h2>
+                    <p data-i18n="lgpd.priv.p11">Esta política pode ser atualizada. A versão vigente e a data ficam publicadas nesta página. Mudanças relevantes serão comunicadas no site e, quando necessário, o banner será exibido novamente para novo registro.</p>
+
+                    <h2 data-i18n="lgpd.priv.h12">12. Contato</h2>
+                    <p data-i18n="lgpd.priv.p12">Controlador: VIZIER CONTABILIDADE EMPRESARIAL LTDA, CNPJ 60.979.676/0001-09.</p>
+                    <p><strong data-i18n="legal.email">E-mail:</strong> <a href="mailto:contato@viziercontabilidade.com.br">contato@viziercontabilidade.com.br</a><br>
                     <strong data-i18n="legal.telefone">Telefone:</strong> (11) 99796-5024<br>
-                    <strong data-i18n="legal.endereco">Endereço:</strong> AVENIDA PAULISTA, Nº 91, CONJ 905, BELA VISTA - SÃO PAULO - SP - 01311000</p>
+                    <strong data-i18n="legal.endereco">Endereço:</strong> Av. Paulista, 91, conj. 905, Bela Vista, São Paulo/SP, 01311-000</p>
 
-                    <p style="margin-top:2rem; padding-top:2rem; border-top:1px solid var(--neutral);"><em data-i18n="privupdated">Última atualização: 20 de novembro de 2026</em></p>
+                    <p class="legal-footer"><em data-i18n="lgpd.priv.updated">Última atualização: 4 de dezembro de 2026</em></p>
                 </article>
             </div>
         </section>
-    </main>
-    <script src="/js/main.js?v=12" defer></script>
-    <script src="/js/i18n.js?v=6" defer></script>
+    </main>
+    <footer class="footer" role="contentinfo">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="/" class="footer-logo">Vizier<span>.</span></a>
+            <p data-i18n="foot.brand">Contabilidade digital com atendimento humano. Simplificamos a gestão do seu negócio para você focar no que realmente importa.</p>
+            <div class="footer-social">
+              <a href="https://instagram.com/vizier.ec" target="_blank" rel="noopener noreferrer" aria-label="Instagram @vizier.ec">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              </a>
+              <a href="https://api.whatsapp.com/send?phone=5511997965024" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+              </a>
+            </div>
+          </div>
+          <div class="footer-links">
+            <h3 class="footer-title" data-i18n="nav.servicos">Serviços</h3>
+            <a href="/pages/abertura-de-empresa" data-i18n="svc.abertura.title">Abertura de Empresa</a>
+            <a href="/pages/contabilidade-mensal" data-i18n="svc.contabilidade.title">Contabilidade Mensal</a>
+            <a href="/pages/folha-de-pagamento" data-i18n="svc.folha.title">Folha de Pagamento</a>
+            <a href="/pages/declaracoes-fiscais" data-i18n="svc.declaracoes.title">Declarações Fiscais</a>
+          </div>
+          <div class="footer-links">
+            <h3 class="footer-title" data-i18n="foot.institucional">Institucional</h3>
+            <a href="/#sobre" data-i18n="foot.sobreNos">Sobre Nós</a>
+            <a href="/pages/faq" data-i18n="nav.faq">FAQ</a>
+            <a href="/pages/troque-de-contador" data-i18n="nav.troqueContador">Troque de Contador</a>
+            <a href="/pages/planos" data-i18n="nav.planos">Planos</a>
+          </div>
+          <div class="footer-contact">
+            <h3 class="footer-title" data-i18n="foot.contato">Contato</h3>
+            <p>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.5 19.5 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+              (11) 99796-5024
+            </p>
+            <p>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <a href="mailto:contato@viziercontabilidade.com.br">contato@viziercontabilidade.com.br</a>
+            </p>
+            <p>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Av. Paulista, 91, conj. 905, Bela Vista<br>São Paulo/SP, 01311-000
+            </p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>© <span data-year>2026</span> Vizier Contabilidade. <span data-i18n="foot.direitos">Todos os direitos reservados.</span></p>
+          <div class="footer-legal">
+            <a href="/pages/politica-de-privacidade" data-i18n="foot.privacidade">Política de Privacidade (LGPD)</a>
+            <a href="/pages/termos-de-uso" data-i18n="foot.termos">Termos de Uso</a>
+          </div>
+        </div>
+        <div class="footer-credit">
+          <p><span data-i18n="foot.desenvolvido">Site desenvolvido por</span> <a href="https://www.linkedin.com/in/kaio-lopes-552817275" target="_blank" rel="noopener noreferrer">Kaio Lopes</a></p>
+        </div>
+      </div>
+    </footer>
+    <script src="/js/main.js?v=19" defer></script>
 </body>
 </html>

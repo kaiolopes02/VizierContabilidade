@@ -7,16 +7,7 @@
 
   /* ---------- Config ---------- */
   const CONFIG = {
-    empresa: 'Vizier Contabilidade',
-    nomeCurto: 'Vizier',
     whatsapp: '5511997965024',
-    whatsappFmt: '(11) 99796-5024',
-    email: 'contato&#64;viziercontabilidade&#46;com&#46;br',
-    instagram: '@vizier.ec',
-    instagramUrl: 'https://instagram.com/vizier.ec',
-    endereco: 'AVENIDA PAULISTA, Nº 91, CONJ 905, BELA VISTA - SÃO PAULO - SP - 01311000',
-    cidade: 'São Paulo',
-    estado: 'SP',
     utm: '&utm_source=site&utm_medium=cta&utm_campaign=orcamento'
   };
 
@@ -27,6 +18,7 @@
   // recaptchacompat=off: sem isso o widget tambem preenche
   // g-recaptcha-response e o Web3Forms devolve 400 (feature Pro de reCaptcha).
   const HCAPTCHA_SCRIPT = 'https://js.hcaptcha.com/1/api.js?render=explicit&onload=vizierHCaptchaReady&recaptchacompat=off';
+  const CONSENT_VERSION = '2026-12-04'; // Atualize ao publicar nova versao da politica ou dos termos.
 
   let hcaptchaWidgetId = null;
   let hcaptchaLoading = false;
@@ -53,6 +45,7 @@
     }, { once: true });
     s.addEventListener('error', () => {
       hcaptchaFailed = true;
+      hcaptchaLoading = false;
       s.remove();
     }, { once: true });
     window.vizierHCaptchaReady = render;
@@ -91,117 +84,21 @@
     return n;
   };
 
-  /* ---------- Header / Footer ---------- */
-  const initComponents = () => {
-    if ($('#header')) return;
-
-    const headerHTML = `
-      <header class="header" id="header" role="banner">
-        <div class="container">
-          <a href="/" class="logo" aria-label="Vizier Contabilidade - Página inicial" data-i18n-aria-label="nav.paginaInicial">
-            <img src="/assets/images/Vizier.png" alt="" height="32" style="height:32px; width:auto; border-radius:8px; object-fit:contain;">
-            ${CONFIG.nomeCurto}<span>.</span>
-          </a>
-          <nav class="nav-desktop" role="navigation" aria-label="Navegação principal" data-i18n-aria-label="nav.navPrincipal">
-            <a href="/#servicos" data-i18n="nav.servicos">Serviços</a>
-            <a href="/#sobre" data-i18n="nav.sobre">Sobre</a>
-            <a href="/#processo" data-i18n="nav.processo">Processo</a>
-            <a href="/#planos" data-i18n="nav.planos">Planos</a>
-            <a href="/pages/faq" data-i18n="nav.faq">FAQ</a>
-          </nav>
-          <div class="nav-cta">
-            <a href="https://api.whatsapp.com/send?phone=${CONFIG.whatsapp}&text=Olá! Vim pelo site e gostaria de um orçamento.${CONFIG.utm}" class="btn btn-whatsapp btn-sm" target="_blank" rel="noopener noreferrer" data-i18n="common.whatsapp" data-wa-msg="wa.orcamento">WhatsApp</a>
-            <button type="button" class="btn btn-primary btn-sm" data-modal="orcamento" data-i18n="common.solicitarOrcamento">Solicitar Orçamento</button>
-          </div>
-          <button type="button" class="mobile-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-mobile" data-i18n-aria-label="nav.abrirMenu">
-            <span></span><span></span><span></span>
-          </button>
-        </div>
-      </header>
-      <nav class="nav-mobile" id="nav-mobile" role="navigation" aria-label="Menu mobile" data-i18n-aria-label="nav.menuMobile">
-        <a href="/#servicos" data-i18n="nav.servicos">Serviços</a>
-        <a href="/#sobre" data-i18n="nav.sobre">Sobre</a>
-        <a href="/#processo" data-i18n="nav.processo">Processo</a>
-        <a href="/#planos" data-i18n="nav.planos">Planos</a>
-        <a href="/pages/faq" data-i18n="nav.faq">FAQ</a>
-        <a href="/pages/troque-de-contador" data-i18n="nav.troqueContador">Troque de Contador</a>
-        <a href="${CONFIG.instagramUrl}" target="_blank" rel="noopener noreferrer" data-i18n="nav.instagram">Instagram</a>
-        <a href="https://api.whatsapp.com/send?phone=${CONFIG.whatsapp}&text=Olá! Vim pelo site e gostaria de um orçamento.${CONFIG.utm}" class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer" data-i18n="common.falarWhatsapp" data-wa-msg="wa.orcamento">Falar no WhatsApp</a>
-        <button type="button" class="btn btn-primary" data-modal="orcamento" data-i18n="common.solicitarOrcamento">Solicitar Orçamento</button>
-      </nav>
-    `;
-
-    const footerHTML = `
-      <footer class="footer" role="contentinfo">
-        <div class="container">
-          <div class="footer-grid">
-            <div class="footer-brand">
-              <div class="logo">${CONFIG.nomeCurto}<span>.</span></div>
-              <p data-i18n="foot.brand">Contabilidade digital com atendimento humano. Simplificamos a gestão do seu negócio para você focar no que realmente importa.</p>
-              <div class="footer-social">
-                <a href="${CONFIG.instagramUrl}" target="_blank" rel="noopener noreferrer" aria-label="Instagram ${CONFIG.instagram}">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-                </a>
-                <a href="https://api.whatsapp.com/send?phone=${CONFIG.whatsapp}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
-                </a>
-              </div>
-            </div>
-            <div class="footer-links">
-              <h4 class="footer-title" data-i18n="nav.servicos">Serviços</h4>
-              <a href="/pages/abertura-de-empresa" data-i18n="svc.abertura.title">Abertura de Empresa</a>
-              <a href="/pages/contabilidade-mensal" data-i18n="svc.contabilidade.title">Contabilidade Mensal</a>
-              <a href="/pages/folha-de-pagamento" data-i18n="svc.folha.title">Folha de Pagamento</a>
-              <a href="/pages/declaracoes-fiscais" data-i18n="svc.declaracoes.title">Declarações Fiscais</a>
-            </div>
-            <div class="footer-links">
-              <h4 class="footer-title" data-i18n="foot.institucional">Institucional</h4>
-              <a href="/#sobre" data-i18n="foot.sobreNos">Sobre Nós</a>
-              <a href="/pages/faq" data-i18n="nav.faq">FAQ</a>
-              <a href="/pages/troque-de-contador" data-i18n="nav.troqueContador">Troque de Contador</a>
-              <a href="/pages/planos" data-i18n="nav.planos">Planos</a>
-            </div>
-            <div class="footer-contact">
-              <h4 class="footer-title" data-i18n="foot.contato">Contato</h4>
-              <p>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.5 19.5 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-                ${CONFIG.whatsappFmt}
-              </p>
-              <p>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                ${CONFIG.email}
-              </p>
-              <p>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                ${CONFIG.endereco}<br>${CONFIG.cidade}/${CONFIG.estado}
-              </p>
-            </div>
-          </div>
-          <div class="footer-bottom">
-            <p>© ${new Date().getFullYear()} ${CONFIG.empresa}. <span data-i18n="foot.direitos">Todos os direitos reservados.</span></p>
-            <div class="footer-legal">
-              <a href="/pages/politica-de-privacidade" data-i18n="foot.privacidade">Política de Privacidade (LGPD)</a>
-              <a href="/pages/termos-de-uso" data-i18n="foot.termos">Termos de Uso</a>
-            </div>
-          </div>
-          <div class="footer-credit" style="text-align:center; padding:1rem 0; border-top:1px solid rgba(255,255,255,0.1);">
-            <p style="color:rgba(255,255,255,0.5); font-size:0.8rem; margin:0;">
-              <span data-i18n="foot.desenvolvido">Site desenvolvido por</span> <a href="https://www.linkedin.com/in/kaio-lopes-552817275" target="_blank" rel="noopener noreferrer" style="color:#6ee7b7; text-decoration:none; font-weight:600;">Kaio Lopes</a>
-            </p>
-          </div>
-        </div>
-      </footer>
-    `;
-
-    const wrap = document.createElement('div');
-    wrap.innerHTML = headerHTML.trim();
-    while (wrap.firstChild) {
-      document.body.insertBefore(wrap.firstChild, document.body.firstChild);
-    }
-
-    const wrap2 = document.createElement('div');
-    wrap2.innerHTML = footerHTML.trim();
-    document.body.appendChild(wrap2.firstChild);
+  // Digitos verificadores: o Web3Forms nao valida o CNPJ, entao barramos aqui.
+  const isValidCnpj = (v) => {
+    const n = String(v || '').replace(/\D/g, '');
+    if (n.length !== 14 || /^(\d)\1{13}$/.test(n)) return false;
+    const digit = (len) => {
+      let sum = 0;
+      let weight = len - 7;
+      for (let i = 0; i < len; i++) {
+        sum += Number(n[i]) * weight--;
+        if (weight < 2) weight = 9;
+      }
+      const rest = sum % 11;
+      return rest < 2 ? 0 : 11 - rest;
+    };
+    return digit(12) === Number(n[12]) && digit(13) === Number(n[13]);
   };
 
   /* ---------- Navigation ---------- */
@@ -259,16 +156,44 @@
       return;
     }
 
-    const obs = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          obs.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.05, rootMargin: '0px 0px 60px 0px' });
+    let callbackRan = false;
+    let remaining = els.length;
+    let obs;
+    const reveal = (el) => {
+      if (el.classList.contains('visible')) return;
+      el.classList.add('visible');
+      if (obs) obs.unobserve(el);
+      remaining--;
+    };
+    obs = new IntersectionObserver((entries) => {
+      callbackRan = true;
+      entries.forEach(entry => { if (entry.isIntersecting) reveal(entry.target); });
+    }, { threshold: 0.05, rootMargin: '0px 0px 80px 0px' });
 
     els.forEach(el => obs.observe(el));
+
+    // Revela tambem o que passou da dobra (salto por ancora ou scroll rapido).
+    let queued = false;
+    const check = () => {
+      queued = false;
+      if (!remaining) return;
+      els.forEach(el => {
+        if (!el.classList.contains('visible') && el.getBoundingClientRect().top < window.innerHeight) reveal(el);
+      });
+    };
+    const onScroll = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(check);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    check();
+
+    // Failsafe: se o observer nao responder, libera o conteudo.
+    window.setTimeout(() => {
+      if (!callbackRan) els.forEach(reveal);
+    }, 2000);
   };
 
   /* ---------- Accordion ---------- */
@@ -340,9 +265,11 @@
           <p class="modal-subtitle" id="modal-subtitle" data-i18n="modal.subtitulo">Preencha os dados abaixo e nossa equipe entrará em contato em breve.</p>
           <form id="form-orcamento" action="https://api.web3forms.com/submit" method="POST">
             <input type="hidden" name="access_key" value="${WEB3FORMS_ACCESS_KEY}">
-            <input type="checkbox" name="botcheck" class="hidden" style="display:none !important" tabindex="-1" autocomplete="off">
+            <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off">
             <input type="hidden" name="subject" value="Novo contato pelo site Vizier">
             <input type="hidden" name="from_name" value="Vizier Contabilidade">
+            <input type="hidden" name="policy_version" value="${CONSENT_VERSION}">
+            <input type="hidden" name="consent_at" id="consent-at" value="">
             <div class="form-group">
               <label class="form-label" for="modal-nome" data-i18n="modal.nome">Nome completo *</label>
               <input type="text" id="modal-nome" name="name" class="form-input" required minlength="3" maxlength="100" autocomplete="name" placeholder="Seu nome completo" data-i18n-placeholder="modal.nomePh">
@@ -390,9 +317,9 @@
             </div>
             <div class="form-group">
               <div class="form-check">
-                <input type="checkbox" class="form-check-input" id="lgpd-consent" name="lgpd_consent" required>
+                <input type="checkbox" class="form-check-input" id="lgpd-consent" name="lgpd_consent" value="sim" required>
                 <label class="form-check-label" for="lgpd-consent">
-                  <span data-i18n="modal.lgpdPre">Declaro que li e concordo com a</span> <a href="/pages/politica-de-privacidade" target="_blank" rel="noopener" data-i18n="modal.lgpdPolitica">Política de Privacidade</a> <span data-i18n="modal.lgpdE">e com o</span> <a href="/pages/termos-de-uso" target="_blank" rel="noopener" data-i18n="modal.lgpdTermos">Termos de Uso</a> <span data-i18n="modal.lgpdPos">da Vizier Contabilidade.</span>
+                  <span data-i18n="modal.lgpdPre">Consinto com o tratamento dos meus dados pessoais para responder a esta solicitação, conforme a</span> <a href="/pages/politica-de-privacidade" target="_blank" rel="noopener" data-i18n="modal.lgpdPolitica">Política de Privacidade</a> <span data-i18n="modal.lgpdE">e os</span> <a href="/pages/termos-de-uso" target="_blank" rel="noopener" data-i18n="modal.lgpdTermos">Termos de Uso</a> <span data-i18n="modal.lgpdPos">da Vizier Contabilidade. Posso revogar o consentimento pelo canal de privacidade.</span>
                 </label>
                 <span class="form-error" data-i18n="modal.lgpdErro">Você precisa aceitar a Política de Privacidade e os Termos de Uso.</span>
               </div>
@@ -401,15 +328,15 @@
               <div id="hcaptcha-widget" class="h-captcha"></div>
               <span class="form-error" data-i18n="modal.captchaErro">Confirme que você não é um robô.</span>
             </div>
-            <button type="submit" class="btn btn-primary btn-lg" style="width:100%">Enviar Solicitação</button>
-            <p style="text-align:center; margin-top:1rem; font-size:0.8rem; color:var(--text-light);">
-              <span data-i18n="modal.notaPre">Ao enviar, você concorda com nossa</span> <a href="/pages/politica-de-privacidade" style="color:var(--primary); text-decoration:underline;" data-i18n="modal.notaLink">Política de Privacidade</a>.
+            <button type="submit" class="btn btn-primary btn-lg btn-block">Enviar Solicitação</button>
+            <p class="modal-note">
+              <span data-i18n="modal.notaPre">Ao enviar, você concorda com nossa</span> <a href="/pages/politica-de-privacidade" data-i18n="modal.notaLink">Política de Privacidade</a>.
             </p>
           </form>
-          <div class="form-success" id="form-success" style="display:none; text-align:center; padding:2rem 1rem;">
+          <div class="form-success" id="form-success">
             <div class="form-success-icon">✓</div>
-            <h4 style="font-size:1.25rem; margin-bottom:0.5rem; color:var(--text-primary);" data-i18n="modal.sucessoTitle">Mensagem enviada com sucesso!</h4>
-            <p style="color:var(--text-secondary); font-size:0.95rem;" data-i18n="modal.sucessoText">Aguarde o retorno da nossa equipe.</p>
+            <h4 class="form-success-title" data-i18n="modal.sucessoTitle">Mensagem enviada com sucesso!</h4>
+            <p class="form-success-text" data-i18n="modal.sucessoText">Aguarde o retorno da nossa equipe.</p>
           </div>
         </div>
       `;
@@ -420,6 +347,8 @@
 
     const open = (title = tr('modal.titulo', 'Solicitação de Orçamento'), isTroca = false) => {
       if (!overlay) overlay = create();
+      // Uma falha de rede no script do captcha nao pode bloquear o site ate o reload.
+      hcaptchaFailed = false;
       lastFocus = document.activeElement;
       // Set the title
       const titleEl = overlay.querySelector('#modal-title');
@@ -583,11 +512,25 @@
         return el ? el.value.trim() : '';
       };
 
+      // Normaliza antes de validar: autofill pode preencher sem passar pela mascara.
+      ['name', 'email', 'message'].forEach((name) => {
+        const el = form.querySelector(`[name="${name}"]`);
+        if (el) el.value = el.value.trim();
+      });
+      const whatsappField = form.querySelector('[name="whatsapp"]');
+      if (whatsappField) {
+        const digits = whatsappField.value.replace(/\D/g, '');
+        if (digits.length === 10 || digits.length === 11) whatsappField.value = formatPhone(digits);
+      }
+      const cnpjField = form.querySelector('[name="cnpj"]');
+      if (cnpjField) cnpjField.value = formatCnpj(cnpjField.value);
+
       const nome = getVal('name');
       const email = getVal('email');
       const whatsapp = getVal('whatsapp');
       const tipoEmpresa = getVal('tipo_empresa');
       const servico = getVal('servico');
+      const cnpj = getVal('cnpj');
 
       let valid = true;
 
@@ -613,6 +556,10 @@
         form.querySelector('[name="servico"]')?.closest('.form-group')?.classList.add('error');
         valid = false;
       }
+      if (cnpjField && !isValidCnpj(cnpj)) {
+        cnpjField.closest('.form-group')?.classList.add('error');
+        valid = false;
+      }
       // LGPD consent validation (required checkbox)
       const lgpdConsent = form.querySelector('[name="lgpd_consent"]')?.checked || false;
       if (!lgpdConsent) {
@@ -636,8 +583,8 @@
         if (!errEl) {
           errEl = document.createElement('div');
           errEl.id = 'form-submit-error';
+          errEl.className = 'form-submit-error';
           errEl.setAttribute('role', 'alert');
-          errEl.style.cssText = 'display:block;text-align:center;margin-top:1rem;padding:0.75rem;border-radius:var(--radius);background:#fef2f2;color:#ef4444;font-size:0.875rem;font-weight:500;';
           submitButton.parentNode.insertBefore(errEl, submitButton.nextSibling);
         }
         errEl.textContent = message;
@@ -674,6 +621,8 @@
         return;
       }
 
+      const consentAt = form.querySelector('#consent-at');
+      if (consentAt) consentAt.value = new Date().toISOString();
       const formData = new FormData(form);
 
       if (submitButton) {
@@ -711,59 +660,23 @@
     });
   };
 
-  /* ---------- Counters ---------- */
-  const initCounters = () => {
-    const counters = $$('[data-counter]');
-    if (!counters.length) return;
-
-    const suffixOf = (el) => (el.dataset.suffixI18n ? tr(el.dataset.suffixI18n, el.dataset.suffix || '') : (el.dataset.suffix || ''));
-    const amount = (el, value) => `${el.dataset.prefix || ''}${value.toLocaleString(currentLang())}${suffixOf(el)}`;
-
-    const animate = (el) => {
-      const target = parseInt(el.dataset.counter, 10);
-      const duration = 2000;
-      const start = performance.now();
-
-      const step = (now) => {
-        const progress = Math.min((now - start) / duration, 1);
-        const ease = 1 - Math.pow(1 - progress, 3);
-        const current = Math.floor(ease * target);
-        el.textContent = amount(el, current);
-        if (progress < 1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-    };
-
-    const obs = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          animate(entry.target);
-          obs.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.15 });
-
-    counters.forEach(c => obs.observe(c));
-
-    document.addEventListener('vizier:lang', () => {
-      $$('[data-counter]').forEach(el => {
-        el.textContent = amount(el, parseInt(el.dataset.counter, 10));
-      });
-    });
-  };
-
   /* ---------- LGPD ---------- */
   const initLGPD = () => {
-    if (localStorage.getItem('vizier_cookie_consent')) return;
+    let stored = null;
+    try { stored = JSON.parse(localStorage.getItem('vizier_cookie_consent') || 'null'); } catch (e) { /* modo privado */ }
+    if (stored && stored.version === CONSENT_VERSION) return;
 
     const banner = document.createElement('div');
     banner.className = 'cookie-banner';
+    banner.setAttribute('role', 'region');
+    banner.setAttribute('aria-label', 'Aviso de privacidade');
+    banner.setAttribute('aria-live', 'polite');
+    banner.setAttribute('aria-atomic', 'true');
     banner.innerHTML = `
       <div class="cookie-content container">
-        <p><span data-i18n="cookie.textoPre">Utilizamos cookies para melhorar sua experiência. Ao continuar navegando, você concorda com nossa</span> <a href="/pages/politica-de-privacidade" data-i18n="cookie.politica">Política de Privacidade</a> <span data-i18n="cookie.textoPos">e uso de cookies essenciais.</span></p>
+        <p><span data-i18n="cookie.texto">Usamos armazenamento local essencial para lembrar seu idioma e registrar este aviso, além de cookies de segurança da Cloudflare e do hCaptcha. Não usamos cookies de análise, publicidade ou rastreamento.</span> <a href="/pages/politica-de-privacidade#cookies" data-i18n="cookie.politica">Política de Privacidade</a></p>
         <div class="cookie-buttons">
-          <button type="button" class="btn btn-sm btn-secondary" id="cookie-reject" data-i18n="cookie.recusar">Recusar</button>
-          <button type="button" class="btn btn-sm btn-primary" id="cookie-accept" data-i18n="cookie.aceitar">Aceitar</button>
+          <button type="button" class="btn btn-sm btn-primary" id="cookie-accept" data-i18n="cookie.entendi">Entendi</button>
         </div>
       </div>
     `;
@@ -772,16 +685,21 @@
     setTimeout(() => banner.classList.add('active'), 1000);
 
     banner.querySelector('#cookie-accept')?.addEventListener('click', () => {
-      localStorage.setItem('vizier_cookie_consent', 'accepted');
+      try {
+        localStorage.setItem('vizier_cookie_consent', JSON.stringify({
+          version: CONSENT_VERSION,
+          acceptedAt: new Date().toISOString()
+        }));
+      } catch (e) { /* modo privado */ }
       banner.classList.remove('active');
       setTimeout(() => banner.remove(), 400);
     });
+  };
 
-    banner.querySelector('#cookie-reject')?.addEventListener('click', () => {
-      localStorage.setItem('vizier_cookie_consent', 'rejected');
-      banner.classList.remove('active');
-      setTimeout(() => banner.remove(), 400);
-    });
+  /* ---------- Ano do rodape ---------- */
+  const initYear = () => {
+    const year = String(new Date().getFullYear());
+    $$('[data-year]').forEach((el) => { el.textContent = year; });
   };
 
   /* ---------- Floating WhatsApp ---------- */
@@ -805,13 +723,12 @@
 
   /* ---------- Init ---------- */
   const initAll = () => {
-    initComponents();
     initNavigation();
     initScrollAnimations();
     initAccordion();
     initModal();
     initFormHandler();
-    initCounters();
+    initYear();
     initLGPD();
     initFloatingWhatsApp();
   };

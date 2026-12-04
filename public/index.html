@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
-<head>
+<html lang="pt-BR"><head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preload" href="/assets/fonts/newsreader-sub.woff2" as="font" type="font/woff2" crossorigin="">
+    <link rel="preload" href="/assets/fonts/newsreader-italic-400.woff2" as="font" type="font/woff2" crossorigin="">
     <meta name="theme-color" content="#022742">
     <meta name="description" content="Contabilidade digital com atendimento humano. Abertura de empresa, contabilidade mensal e planejamento tributário em São Paulo e todo o Brasil." data-i18n-content="meta.home.desc">
     <meta name="keywords" content="contabilidade digital, contador online, MEI, simples nacional, abertura de empresa">
@@ -14,7 +15,10 @@
     <meta property="og:description" content="Contabilidade digital com atendimento humano. Sua empresa em dia com a Vizier.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.viziercontabilidade.com.br">
-    <meta property="og:image" content="https://www.viziercontabilidade.com.br/assets/images/Vizier.png">
+    <meta property="og:image" content="https://www.viziercontabilidade.com.br/assets/images/og-vizier.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Vizier Contabilidade - contabilidade digital com atendimento humano">
     <meta property="og:locale" content="pt_BR">
 
     <!-- Twitter Card -->
@@ -31,7 +35,8 @@
 
 
     <!-- CSS -->
-    <link rel="stylesheet" href="/css/main.css?v=8">
+    <link rel="stylesheet" href="/css/main.css?v=19">
+    <script src="/js/lang-boot.js?v=1"></script>
     <!-- Favicon -->
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
@@ -45,7 +50,7 @@
         "description": "Contabilidade digital para MEI e Simples Nacional",
         "url": "https://www.viziercontabilidade.com.br",
         "telephone": "+55-11-99796-5024",
-        "email": "contato&#64;viziercontabilidade&#46;com&#46;br",
+        "email": "contato@viziercontabilidade.com.br",
         "address": {
             "@type": "PostalAddress",
             "streetAddress": "AVENIDA PAULISTA, Nº 91, CONJ 905, BELA VISTA",
@@ -66,140 +71,203 @@
 </head>
 <body>
     <a href="#main" class="skip-link" data-i18n="common.pularConteudo">Pular para o conteúdo principal</a>
-    <main id="main">
-        <!-- HERO -->
+    <header class="header" id="header" role="banner">
+      <div class="container header-inner">
+        <a href="/" class="logo" aria-label="Vizier Contabilidade - Página inicial" data-i18n-aria-label="nav.paginaInicial">
+          <img src="/assets/images/logo-80.png" srcset="/assets/images/logo-40.png 1x, /assets/images/logo-80.png 2x" alt="" width="40" height="40" decoding="async">
+          <span class="logo-word">Vizier<span class="logo-dot">.</span></span>
+        </a>
+        <nav class="nav-desktop" aria-label="Navegação principal" data-i18n-aria-label="nav.navPrincipal">
+          <a href="/#servicos" data-i18n="nav.servicos">Serviços</a>
+          <a href="/#sobre" data-i18n="nav.sobre">Sobre</a>
+          <a href="/#processo" data-i18n="nav.processo">Processo</a>
+          <a href="/#planos" data-i18n="nav.planos">Planos</a>
+          <a href="/pages/faq" data-i18n="nav.faq">FAQ</a>
+        </nav>
+        <div class="nav-cta">
+          <select class="lang-select" data-lang-select="" aria-label="Idioma" data-i18n-aria-label="nav.idioma">
+      <option value="pt-BR">Português</option>
+      <option value="en-US">English</option>
+      <option value="es">Español</option>
+          </select>
+          <a href="https://api.whatsapp.com/send?phone=5511997965024&amp;text=Olá! Vim pelo site e gostaria de um orçamento.&amp;utm_source=site&amp;utm_medium=cta&amp;utm_campaign=orcamento" class="btn btn-whatsapp btn-sm" target="_blank" rel="noopener noreferrer" data-i18n="common.whatsapp" data-wa-msg="wa.orcamento">WhatsApp</a>
+          <button type="button" class="btn btn-primary btn-sm" data-modal="orcamento" data-i18n="common.solicitarOrcamento">Solicitar Orçamento</button>
+        </div>
+        <button type="button" class="mobile-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-mobile" data-i18n-aria-label="nav.abrirMenu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </header>
+    <nav class="nav-mobile" id="nav-mobile" aria-label="Menu mobile" data-i18n-aria-label="nav.menuMobile">
+      <a href="/#servicos" data-i18n="nav.servicos">Serviços</a>
+      <a href="/#sobre" data-i18n="nav.sobre">Sobre</a>
+      <a href="/#processo" data-i18n="nav.processo">Processo</a>
+      <a href="/#planos" data-i18n="nav.planos">Planos</a>
+      <a href="/pages/faq" data-i18n="nav.faq">FAQ</a>
+      <a href="/pages/troque-de-contador" data-i18n="nav.troqueContador">Troque de Contador</a>
+      <a href="https://instagram.com/vizier.ec" target="_blank" rel="noopener noreferrer" data-i18n="nav.instagram">Instagram</a>
+      <select class="lang-select lang-select-mobile" data-lang-select="" aria-label="Idioma" data-i18n-aria-label="nav.idioma">
+      <option value="pt-BR">Português</option>
+      <option value="en-US">English</option>
+      <option value="es">Español</option>
+      </select>
+      <a href="https://api.whatsapp.com/send?phone=5511997965024&amp;text=Olá! Vim pelo site e gostaria de um orçamento.&amp;utm_source=site&amp;utm_medium=cta&amp;utm_campaign=orcamento" class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer" data-i18n="common.falarWhatsapp" data-wa-msg="wa.orcamento">Falar no WhatsApp</a>
+      <button type="button" class="btn btn-primary" data-modal="orcamento" data-i18n="common.solicitarOrcamento">Solicitar Orçamento</button>
+    </nav>
+    <main id="main" tabindex="-1">
         <section class="hero" id="hero" aria-label="Banner principal" data-i18n-aria-label="home.heroBanner">
-            <div class="container">
-                <div class="hero-content text-center" style="margin:0 auto; max-width:700px;">
+            <div class="container hero-grid">
+                <div class="hero-copy">
                     <h1 class="hero-title">
-                        <span data-i18n="home.hero.line1">Sua empresa em dia com a Vizier.</span><br>
-                        <em><span data-i18n="home.hero.line2">Sem estresse, sem multas.</span></em>
+                        <span data-i18n="home.hero.line1">Sua empresa em dia com a Vizier.</span>
                     </h1>
-                    <p class="hero-subtitle" style="margin-left:auto; margin-right:auto;" data-i18n="home.hero.subtitle">
+                    <p class="hero-lead" data-i18n="home.hero.line2">Sem estresse, sem multas.</p>
+                    <p class="hero-subtitle" data-i18n="home.hero.subtitle">
                         Pode deixar a parte burocrática com a gente. Relaxa, pega um café.
                         A Vizier cuida da contabilidade do seu negócio com tecnologia e atendimento humano.
                     </p>
-                    <div class="hero-ctas" style="justify-content:center;">
-                        <a href="/pages/troque-de-contador" class="btn btn-primary btn-lg" data-event="click_troca">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>
+                    <div class="hero-ctas">
+                        <a href="/pages/troque-de-contador" class="btn btn-primary btn-lg">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 1l4 4-4 4"></path><path d="M3 11V9a4 4 0 014-4h14"></path><path d="M7 23l-4-4 4-4"></path><path d="M21 13v2a4 4 0 01-4 4H3"></path></svg>
                             <span data-i18n="common.troqueAgora">Troque de Contador Agora</span>
                         </a>
-                        <a href="https://api.whatsapp.com/send?phone=5511997965024&text=Olá! Vim pelo site e gostaria de um orçamento." class="btn btn-whatsapp btn-lg" target="_blank" rel="noopener noreferrer" data-event="click_whatsapp" data-wa-msg="wa.orcamento">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                        <a href="https://api.whatsapp.com/send?phone=5511997965024&amp;text=Olá! Vim pelo site e gostaria de um orçamento." class="btn btn-whatsapp btn-lg" target="_blank" rel="noopener noreferrer" data-wa-msg="wa.orcamento">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg>
                             <span data-i18n="common.falarWhatsapp">Falar no WhatsApp</span>
                         </a>
                     </div>
-                    <div class="hero-stats" style="justify-content:center;">
-                        <div class="hero-stat">
-                            <span class="hero-stat-value">+100</span>
-                            <span class="hero-stat-label" data-i18n="home.stats.clientes">Clientes atendidos</span>
+                    <dl class="hero-facts">
+                        <div class="hero-fact">
+                            <dt data-i18n="home.stats.clientes">Clientes atendidos</dt>
+                            <dd>+100</dd>
                         </div>
-                        <div class="hero-stat">
-                            <span class="hero-stat-value" data-i18n="home.stats.dezDias">10 dias úteis</span>
-                            <span class="hero-stat-label" data-i18n="home.stats.mediaAbertura">Média para abertura</span>
+                        <div class="hero-fact">
+                            <dt data-i18n="home.stats.mediaAbertura">Média para abertura</dt>
+                            <dd data-i18n="home.stats.dezDias">10 dias úteis</dd>
                         </div>
-                        <div class="hero-stat">
-                            <span class="hero-stat-value">100%</span>
-                            <span class="hero-stat-label" data-i18n="home.stats.digital">Digital</span>
+                        <div class="hero-fact">
+                            <dt data-i18n="home.stats.digital">Digital</dt>
+                            <dd>100%</dd>
                         </div>
-                    </div>
+                    </dl>
                 </div>
+                <figure class="hero-figure">
+                    <picture>
+                        <source media="(min-width: 1024px)" srcset="/assets/images/Vitor-800.jpeg">
+                        <img src="/assets/images/Vitor-400.jpeg" width="800" height="800" decoding="async" fetchpriority="high" alt="Vitor — Fundador da Vizier Contabilidade" data-i18n-alt="home.about.alt">
+                    </picture>
+                    <figcaption data-i18n="home.about.alt">Vitor — Fundador da Vizier Contabilidade</figcaption>
+                </figure>
             </div>
         </section>
 
-        <!-- SERVIÇOS DESTACADOS -->
-        <section class="section" id="servicos-destacados" aria-labelledby="servicos-destacados-title">
+        <section class="section" id="servicos" aria-labelledby="servicos-title">
             <div class="container">
-                <div class="text-center">
-                    <span class="section-label" data-i18n="home.diff.label">Nossos Diferenciais</span>
-                    <h2 class="section-title" id="servicos-destacados-title" data-i18n="home.diff.title">Soluções completas para o seu negócio</h2>
-                    <p class="section-subtitle" data-i18n="home.diff.subtitle">Do início ao crescimento, a Vizier oferece tudo que sua empresa precisa para prosperar.</p>
-                </div>
-                <div class="grid grid-3 services-highlight" style="text-align:center;">
-                    <article class="card animate">
-                        <div class="card-icon" style="margin:0 auto 1.25rem;">
-                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                <header class="section-head animate">
+                    <h2 class="section-title" id="servicos-title" data-i18n="home.services.title">Tudo que sua empresa precisa em um só lugar</h2>
+                    <p class="section-subtitle" data-i18n="home.services.subtitle">Serviços contábeis completos para cada fase do seu negócio.</p>
+                </header>
+                <ol class="ledger">
+                    <li class="ledger-row animate">
+                        <span class="ledger-num" aria-hidden="true">01</span>
+                        <div class="ledger-main">
+                            <h3 data-i18n="svc.abertura.title">Abertura de Empresa</h3>
+                            <p data-i18n="home.services.aberturaText">Em poucos dias, sua empresa estará pronta para operar. Cuidamos de todas as licenças, registros e alvarás.</p>
                         </div>
-                        <h3 class="card-title" data-i18n="home.diff.contabilidade">Contabilidade</h3>
-                        <p class="card-text" data-i18n="home.diff.contabilidadeText">Contabilidade mensal completa com relatórios que você realmente entende. Fique em dia com o fisco sem complicação.</p>
-                        <a href="/pages/contabilidade-mensal" class="btn btn-sm btn-secondary" style="margin-top:1rem; margin-left:auto; margin-right:auto;" data-i18n="common.saibaMais">Saiba mais</a>
-                    </article>
-                    <article class="card animate animate-delay-1">
-                        <div class="card-icon" style="margin:0 auto 1.25rem;">
-                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+                        <a class="ledger-cta" href="/pages/abertura-de-empresa"><span data-i18n="common.queroAbrir">Quero abrir minha empresa</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></a>
+                    </li>
+                    <li class="ledger-row animate">
+                        <span class="ledger-num" aria-hidden="true">02</span>
+                        <div class="ledger-main">
+                            <h3 data-i18n="svc.contabilidade.title">Contabilidade Mensal</h3>
+                            <p data-i18n="home.services.contabilidadeText">Relatórios que você entende. Gestão completa das obrigações contábeis e fiscais da sua empresa.</p>
                         </div>
-                        <h3 class="card-title" data-i18n="home.diff.bpo">BPO Financeiro</h3>
-                        <p class="card-text" data-i18n="home.diff.bpoText">Gestão financeira terceirizada: contas a pagar, a receber, conciliação bancária e fluxo de caixa. Sua empresa com finanças em ordem.</p>
-                        <a href="/pages/planos" class="btn btn-sm btn-secondary" style="margin-top:1rem; margin-left:auto; margin-right:auto;" data-i18n="common.conhecerPlanos">Conhecer planos</a>
-                    </article>
-                    <article class="card animate animate-delay-2">
-                        <div class="card-icon" style="margin:0 auto 1.25rem;">
-                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+                        <a class="ledger-cta" href="/pages/contabilidade-mensal"><span data-i18n="common.saberMais">Saber mais</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></a>
+                    </li>
+                    <li class="ledger-row animate">
+                        <span class="ledger-num" aria-hidden="true">03</span>
+                        <div class="ledger-main">
+                            <h3 data-i18n="svc.folha.title">Folha de Pagamento</h3>
+                            <p data-i18n="home.services.folhaText">Sem erro, sem atraso. Gestão completa de funcionários, holerites, férias e rescisões.</p>
                         </div>
-                        <h3 class="card-title" data-i18n="home.diff.holding">Holding & Consultoria</h3>
-                        <p class="card-text" data-i18n="home.diff.holdingText">Estrutura societária inteligente para proteção patrimonial e otimização tributária. Planejamento que gera economia real.</p>
-                        <a href="/pages/consultoria-contabil" class="btn btn-sm btn-secondary" style="margin-top:1rem; margin-left:auto; margin-right:auto;" data-i18n="common.saibaMais">Saiba mais</a>
-                    </article>
-                </div>
+                        <a class="ledger-cta" href="/pages/folha-de-pagamento"><span data-i18n="common.saberMais">Saber mais</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></a>
+                    </li>
+                    <li class="ledger-row animate">
+                        <span class="ledger-num" aria-hidden="true">04</span>
+                        <div class="ledger-main">
+                            <h3 data-i18n="svc.declaracoes.title">Declarações Fiscais</h3>
+                            <p data-i18n="home.services.declaracoesText">DEFIS, DCTF, DIRF, ECF, FCI. Todas as obrigações acessórias entregues no prazo.</p>
+                        </div>
+                        <a class="ledger-cta" href="/pages/declaracoes-fiscais"><span data-i18n="common.saberMais">Saber mais</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></a>
+                    </li>
+                    <li class="ledger-row animate">
+                        <span class="ledger-num" aria-hidden="true">05</span>
+                        <div class="ledger-main">
+                            <h3><span data-i18n="svc.tributario.title">Planejamento Tributário</span> <span class="ledger-tag" data-i18n="home.services.maisProcurado">Mais procurado</span></h3>
+                            <p data-i18n="home.services.tributarioText">Economia legal e segura. Encontramos o melhor regime tributário para sua empresa pagar menos impostos dentro da lei.</p>
+                        </div>
+                        <a class="ledger-cta" href="/pages/planejamento-tributario"><span data-i18n="common.queroEconomizar">Quero economizar imposto</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></a>
+                    </li>
+                    <li class="ledger-row animate">
+                        <span class="ledger-num" aria-hidden="true">06</span>
+                        <div class="ledger-main">
+                            <h3 data-i18n="svc.consultoria.title">Consultoria Contábil</h3>
+                            <p data-i18n="home.services.consultoriaText">Apoio estratégico para decisões importantes. Análise de viabilidade, fusões, aquisições e reestruturação societária.</p>
+                        </div>
+                        <a class="ledger-cta" href="/pages/consultoria-contabil"><span data-i18n="common.saberMais">Saber mais</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></a>
+                    </li>
+                    <li class="ledger-row animate">
+                        <span class="ledger-num" aria-hidden="true">07</span>
+                        <div class="ledger-main">
+                            <h3 data-i18n="home.diff.bpo">BPO Financeiro</h3>
+                            <p data-i18n="home.diff.bpoText">Gestão financeira terceirizada: contas a pagar, a receber, conciliação bancária e fluxo de caixa. Sua empresa com finanças em ordem.</p>
+                        </div>
+                        <a class="ledger-cta" href="/pages/planos"><span data-i18n="common.conhecerPlanos">Conhecer planos</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></a>
+                    </li>
+                    <li class="ledger-row animate">
+                        <span class="ledger-num" aria-hidden="true">08</span>
+                        <div class="ledger-main">
+                            <h3 data-i18n="home.diff.holding">Holding &amp; Consultoria</h3>
+                            <p data-i18n="home.diff.holdingText">Estrutura societária inteligente para proteção patrimonial e otimização tributária. Planejamento que gera economia real.</p>
+                        </div>
+                        <a class="ledger-cta" href="/pages/consultoria-contabil"><span data-i18n="common.saibaMais">Saiba mais</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></a>
+                    </li>
+                </ol>
             </div>
         </section>
 
-        <!-- SOBRE / MANIFESTO -->
         <section class="section section-alt" id="sobre" aria-labelledby="sobre-title">
-            <div class="container">
-                <div class="about-grid" style="text-align:center;">
-                    <div class="about-image animate">
-                        <img src="/assets/images/Vitor-800.jpeg" width="800" height="800" loading="lazy" decoding="async" alt="Vitor — Fundador da Vizier Contabilidade" data-i18n-alt="home.about.alt" style="width:100%; max-width:400px; aspect-ratio:1; border-radius:16px; object-fit:cover; margin:0 auto; box-shadow:0 20px 25px -5px rgba(0,0,0,0.1); display:block;">
-                    </div>
-                    <div class="about-content animate text-center">
-                        <span class="section-label" data-i18n="home.about.label">Quem Somos</span>
-                        <h2 class="section-title" id="sobre-title" data-i18n="home.about.title">Contabilidade que vai além dos números</h2>
-                        <p style="max-width:560px; margin-left:auto; margin-right:auto;">
-                            <span data-i18n="home.about.p1a">Aqui na Vizier, não fazemos contabilidade só por fazer. Entendemos seu negócio para montar</span>
-                            <strong data-i18n="home.about.p1b">estratégias tributárias que geram economia real</strong>
-                            <span data-i18n="home.about.p1c">e colocam dinheiro no seu bolso. Nada de soluções prontas.</span>
-                        </p>
-                        <p style="max-width:560px; margin-left:auto; margin-right:auto;">
-                            <span data-i18n="home.about.p2a">Somos um escritório de contabilidade digital com atendimento humano. Atuamos com</span>
-                            <strong data-i18n="home.about.p2b">contabilidade estratégica, recuperação tributária e soluções</strong>
-                            <span data-i18n="home.about.p2c">que realmente fazem a diferença no crescimento da sua empresa.</span>
-                        </p>
-                        <p style="max-width:560px; margin-left:auto; margin-right:auto;" data-i18n="home.about.p3">
-                            Nosso time é formado por profissionais qualificados e com experiência prática no mercado.
-                            Buscamos sempre o aperfeiçoamento técnico para suprir as reais necessidades dos nossos clientes.
-                        </p>
-                        <div class="about-badges" style="justify-content:center;">
-                            <span class="badge">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                                <span data-i18n="home.about.badge1">Certificado digital próprio</span>
-                            </span>
-                            <span class="badge">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                                <span data-i18n="home.about.badge2">Atendimento em todo o Brasil</span>
-                            </span>
-                            <span class="badge">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                                <span data-i18n="home.about.badge3">+10 anos de experiência</span>
-                            </span>
-                            <span class="badge">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                                <span data-i18n="home.about.badge4">CRC-SP ativo</span>
-                            </span>
-                        </div>
-                    </div>
+            <div class="container about-grid">
+                <div class="about-content animate">
+                    <h2 class="section-title" id="sobre-title" data-i18n="home.about.title">Contabilidade que vai além dos números</h2>
+                    <p>
+                        <span data-i18n="home.about.p1a">Aqui na Vizier, não fazemos contabilidade só por fazer. Entendemos seu negócio para montar</span>
+                        <strong data-i18n="home.about.p1b">estratégias tributárias que geram economia real</strong>
+                        <span data-i18n="home.about.p1c">e colocam dinheiro no seu bolso. Nada de soluções prontas.</span>
+                    </p>
+                    <p>
+                        <span data-i18n="home.about.p2a">Somos um escritório de contabilidade digital com atendimento humano. Atuamos com</span>
+                        <strong data-i18n="home.about.p2b">contabilidade estratégica, recuperação tributária e soluções</strong>
+                        <span data-i18n="home.about.p2c">que realmente fazem a diferença no crescimento da sua empresa.</span>
+                    </p>
+                    <p data-i18n="home.about.p3">Nosso time é formado por profissionais qualificados e com experiência prática no mercado. Buscamos sempre o aperfeiçoamento técnico para suprir as reais necessidades dos nossos clientes.</p>
                 </div>
+                <ul class="credentials">
+                    <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span data-i18n="home.about.badge1">Certificado digital próprio</span></li>
+                    <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span data-i18n="home.about.badge2">Atendimento em todo o Brasil</span></li>
+                    <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span data-i18n="home.about.badge3">+10 anos de experiência</span></li>
+                    <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span data-i18n="home.about.badge4">CRC-SP ativo</span></li>
+                </ul>
             </div>
         </section>
 
-        <!-- PROCESSO -->
         <section class="section" id="processo" aria-labelledby="processo-title">
             <div class="container">
-                <div class="text-center">
-                    <span class="section-label" data-i18n="home.process.label">Como Funciona</span>
+                <header class="section-head animate">
                     <h2 class="section-title" id="processo-title" data-i18n="home.process.title">Três passos para transformar sua gestão</h2>
                     <p class="section-subtitle" data-i18n="home.process.subtitle">Um processo simples, transparente e sem burocracia.</p>
-                </div>
-                <div class="process-steps" style="text-align:center;">
+                </header>
+                <div class="process-steps">
                     <article class="process-step animate">
                         <div class="process-number">1</div>
                         <h3 class="process-title" data-i18n="home.process.step1">Primeira Conversa</h3>
@@ -219,102 +287,30 @@
             </div>
         </section>
 
-        <!-- GRID DE SERVIÇOS -->
-        <section class="section section-alt" id="servicos" aria-labelledby="servicos-title">
+        <section class="section section-alt" id="diferenciais" aria-labelledby="diferenciais-title">
             <div class="container">
-                <div class="text-center">
-                    <span class="section-label" data-i18n="home.services.label">Nossos Serviços</span>
-                    <h2 class="section-title" id="servicos-title" data-i18n="home.services.title">Tudo que sua empresa precisa em um só lugar</h2>
-                    <p class="section-subtitle" data-i18n="home.services.subtitle">Serviços contábeis completos para cada fase do seu negócio.</p>
-                </div>
-                <div class="grid grid-3 services-grid" style="text-align:center;">
-                    <article class="card animate">
-                        <div class="card-icon" style="margin:0 auto 1.25rem;">
-                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-                        </div>
-                        <h3 class="card-title" data-i18n="svc.abertura.title">Abertura de Empresa</h3>
-                        <p class="card-text" data-i18n="home.services.aberturaText">Em poucos dias, sua empresa estará pronta para operar. Cuidamos de todas as licenças, registros e alvarás.</p>
-                        <a href="/pages/abertura-de-empresa" class="btn btn-sm btn-primary" style="margin-top:1rem; margin-left:auto; margin-right:auto;" data-i18n="common.queroAbrir">Quero abrir minha empresa</a>
-                    </article>
-                    <article class="card animate animate-delay-1">
-                        <div class="card-icon" style="margin:0 auto 1.25rem;">
-                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-                        </div>
-                        <h3 class="card-title" data-i18n="svc.contabilidade.title">Contabilidade Mensal</h3>
-                        <p class="card-text" data-i18n="home.services.contabilidadeText">Relatórios que você entende. Gestão completa das obrigações contábeis e fiscais da sua empresa.</p>
-                        <a href="/pages/contabilidade-mensal" class="btn btn-sm btn-secondary" style="margin-top:1rem; margin-left:auto; margin-right:auto;" data-i18n="common.saberMais">Saber mais</a>
-                    </article>
-                    <article class="card animate animate-delay-2">
-                        <div class="card-icon" style="margin:0 auto 1.25rem;">
-                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-                        </div>
-                        <h3 class="card-title" data-i18n="svc.folha.title">Folha de Pagamento</h3>
-                        <p class="card-text" data-i18n="home.services.folhaText">Sem erro, sem atraso. Gestão completa de funcionários, holerites, férias e rescisões.</p>
-                        <a href="/pages/folha-de-pagamento" class="btn btn-sm btn-secondary" style="margin-top:1rem; margin-left:auto; margin-right:auto;" data-i18n="common.saberMais">Saber mais</a>
-                    </article>
-                    <article class="card animate">
-                        <div class="card-icon" style="margin:0 auto 1.25rem;">
-                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M16 13l-4 4-4-4"/></svg>
-                        </div>
-                        <h3 class="card-title" data-i18n="svc.declaracoes.title">Declarações Fiscais</h3>
-                        <p class="card-text" data-i18n="home.services.declaracoesText">DEFIS, DCTF, DIRF, ECF, FCI. Todas as obrigações acessórias entregues no prazo.</p>
-                        <a href="/pages/declaracoes-fiscais" class="btn btn-sm btn-secondary" style="margin-top:1rem; margin-left:auto; margin-right:auto;" data-i18n="common.saberMais">Saber mais</a>
-                    </article>
-                    <article class="card card-tax animate animate-delay-1">
-                        <span class="card-badge hot" data-i18n="home.services.maisProcurado">Mais procurado</span>
-                        <div class="card-icon" style="background:linear-gradient(135deg, #f59e0b, #fbbf24); margin:0 auto 1.25rem;">
-                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
-                        </div>
-                        <h3 class="card-title" data-i18n="svc.tributario.title">Planejamento Tributário</h3>
-                        <p class="card-text" data-i18n="home.services.tributarioText">Economia legal e segura. Encontramos o melhor regime tributário para sua empresa pagar menos impostos dentro da lei.</p>
-                        <a href="/pages/planejamento-tributario" class="btn btn-sm btn-accent" style="margin-top:1rem; margin-left:auto; margin-right:auto;" data-i18n="common.queroEconomizar">Quero economizar imposto</a>
-                    </article>
-                    <article class="card animate animate-delay-2">
-                        <div class="card-icon" style="margin:0 auto 1.25rem;">
-                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-                        </div>
-                        <h3 class="card-title" data-i18n="svc.consultoria.title">Consultoria Contábil</h3>
-                        <p class="card-text" data-i18n="home.services.consultoriaText">Apoio estratégico para decisões importantes. Análise de viabilidade, fusões, aquisições e reestruturação societária.</p>
-                        <a href="/pages/consultoria-contabil" class="btn btn-sm btn-secondary" style="margin-top:1rem; margin-left:auto; margin-right:auto;" data-i18n="common.saberMais">Saber mais</a>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- DIFERENCIAIS -->
-        <section class="section" id="diferenciais" aria-labelledby="diferenciais-title">
-            <div class="container">
-                <div class="text-center">
-                    <span class="section-label" data-i18n="home.why.label">Por que Vizier</span>
+                <header class="section-head animate">
                     <h2 class="section-title" id="diferenciais-title" data-i18n="home.why.title">A contabilidade que você sempre quis</h2>
                     <p class="section-subtitle" data-i18n="home.why.subtitle">Tecnologia e humanização trabalhando juntas pelo sucesso do seu negócio.</p>
-                </div>
-                <div class="grid grid-4 differentials-grid" style="text-align:center;">
+                </header>
+                <div class="differentials-grid">
                     <div class="differential animate">
-                        <div class="differential-icon" style="margin:0 auto 1.25rem;">
-                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                        </div>
+                        <div class="differential-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></div>
                         <h3 class="differential-title" data-i18n="home.why.resposta">Resposta Rápida</h3>
                         <p data-i18n="home.why.respostaText">Atendimento no mesmo dia útil. Nada de esperar dias por uma resposta simples.</p>
                     </div>
                     <div class="differential animate animate-delay-1">
-                        <div class="differential-icon" style="margin:0 auto 1.25rem;">
-                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                        </div>
+                        <div class="differential-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></div>
                         <h3 class="differential-title" data-i18n="home.why.dedicado">Contador Dedicado</h3>
                         <p data-i18n="home.why.dedicadoText">Sem chatbots ou atendimento genérico. Você tem um contador real que conhece seu negócio.</p>
                     </div>
                     <div class="differential animate animate-delay-2">
-                        <div class="differential-icon" style="margin:0 auto 1.25rem;">
-                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-                        </div>
+                        <div class="differential-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg></div>
                         <h3 class="differential-title" data-i18n="home.why.digital">100% Digital</h3>
                         <p data-i18n="home.why.digitalText">Documentos, assinaturas e relatórios 100% digitais. Acesse tudo pelo celular a qualquer hora.</p>
                     </div>
                     <div class="differential animate animate-delay-3">
-                        <div class="differential-icon" style="margin:0 auto 1.25rem;">
-                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                        </div>
+                        <div class="differential-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
                         <h3 class="differential-title" data-i18n="home.why.semMulta">Sem Multa</h3>
                         <p data-i18n="home.why.semMultaText">Monitoramento antecipado de todos os prazos fiscais. Evite multas e juros desnecessários.</p>
                     </div>
@@ -322,30 +318,28 @@
             </div>
         </section>
 
-        <!-- PLANOS -->
-        <section class="section section-alt" id="planos" aria-labelledby="planos-title">
+        <section class="section" id="planos" aria-labelledby="planos-title">
             <div class="container">
-                <div class="text-center">
-                    <span class="section-label" data-i18n="home.plans.label">Planos BPO Financeiro</span>
+                <header class="section-head animate">
                     <h2 class="section-title" id="planos-title" data-i18n="home.plans.title">Escolha o plano ideal para sua empresa</h2>
                     <p class="section-subtitle" data-i18n="home.plans.subtitle">Gestão financeira completa, do básico ao avançado. Sem surpresas, sem letras miúdas.</p>
-                </div>
-                <div class="grid grid-3 pricing-grid" style="text-align:center;">
-                    <article class="card pricing-card animate">
-                        <h3 class="card-title">Starter</h3>
-                        <p class="card-subtitle" data-i18n="home.plans.starterSub">Ideal para startups e pequenas empresas</p>
+                </header>
+                <div class="pricing-grid">
+                    <article class="pricing-card animate">
+                        <h3 class="pricing-name">Starter</h3>
+                        <p class="pricing-sub" data-i18n="home.plans.starterSub">Ideal para startups e pequenas empresas</p>
                         <ul class="pricing-features">
                             <li data-i18n="home.plans.starter1">Gerente Financeiro dedicado</li>
                             <li data-i18n="home.plans.starter2">Gestão de contas a receber</li>
                             <li data-i18n="home.plans.starter3">Agendamento de pagamentos</li>
                             <li data-i18n="home.plans.starter4">Conciliação bancária mensal</li>
                         </ul>
-                        <button class="btn btn-secondary" data-modal="orcamento" data-i18n="common.solicitarProposta">Solicitar proposta</button>
+                        <button type="button" class="btn btn-secondary" data-modal="orcamento" data-i18n="common.solicitarProposta">Solicitar proposta</button>
                     </article>
-                    <article class="card pricing-card card-pro animate animate-delay-1">
-                        <span class="card-badge best" data-i18n="home.plans.melhor">Melhor Escolha</span>
-                        <h3 class="card-title">Pro</h3>
-                        <p class="card-subtitle" data-i18n="home.plans.proSub">Para empresas em crescimento acelerado</p>
+                    <article class="pricing-card pricing-card-featured animate animate-delay-1">
+                        <span class="pricing-tag" data-i18n="home.plans.melhor">Melhor Escolha</span>
+                        <h3 class="pricing-name">Pro</h3>
+                        <p class="pricing-sub" data-i18n="home.plans.proSub">Para empresas em crescimento acelerado</p>
                         <ul class="pricing-features">
                             <li data-i18n="home.plans.pro1">Tudo do Starter</li>
                             <li data-i18n="home.plans.pro2">Emissão de notas fiscais</li>
@@ -353,11 +347,11 @@
                             <li data-i18n="home.plans.pro4">Fluxo de caixa em tempo real</li>
                             <li data-i18n="home.plans.pro5">Indicadores e relatórios mensais</li>
                         </ul>
-                        <button class="btn btn-primary" data-modal="orcamento" data-i18n="common.solicitarProposta">Solicitar proposta</button>
+                        <button type="button" class="btn btn-primary" data-modal="orcamento" data-i18n="common.solicitarProposta">Solicitar proposta</button>
                     </article>
-                    <article class="card pricing-card animate animate-delay-2">
-                        <h3 class="card-title">Personal</h3>
-                        <p class="card-subtitle" data-i18n="home.plans.personalSub">Solução sob medida para grandes operações</p>
+                    <article class="pricing-card animate animate-delay-2">
+                        <h3 class="pricing-name">Personal</h3>
+                        <p class="pricing-sub" data-i18n="home.plans.personalSub">Solução sob medida para grandes operações</p>
                         <ul class="pricing-features">
                             <li data-i18n="home.plans.personal1">Diagnóstico especializado com time completo</li>
                             <li data-i18n="home.plans.personal2">Feito sob medida para sua estrutura</li>
@@ -365,35 +359,33 @@
                             <li data-i18n="home.plans.personal4">Integrações personalizadas</li>
                             <li data-i18n="home.plans.personal5">Suporte prioritário 24/7</li>
                         </ul>
-                        <button class="btn btn-secondary" data-modal="orcamento" data-i18n="common.falarEspecialista">Falar com especialista</button>
+                        <button type="button" class="btn btn-secondary" data-modal="orcamento" data-i18n="common.falarEspecialista">Falar com especialista</button>
                     </article>
                 </div>
             </div>
         </section>
 
-        <!-- NÚMEROS / SOCIAL PROOF -->
-        <section class="section" id="numeros" aria-labelledby="numeros-title">
+        <section class="section section-alt" id="numeros" aria-labelledby="numeros-title">
             <div class="container">
-                <div class="text-center">
-                    <span class="section-label" data-i18n="home.numbers.label">Nossos Números</span>
+                <header class="section-head animate">
                     <h2 class="section-title" id="numeros-title" data-i18n="home.numbers.title">Resultados que falam por si</h2>
                     <p class="section-subtitle" data-i18n="home.numbers.subtitle">Confiança construída com trabalho sério e entrega consistente.</p>
-                </div>
-                <div class="numbers-grid" style="text-align:center;">
-                    <div class="number-item animate">
-                        <div class="number-value" data-counter="500" data-prefix="+">0</div>
+                </header>
+                <div class="numbers-grid">
+                    <div class="number-item">
+                        <div class="number-value">+100</div>
                         <div class="number-label" data-i18n="home.numbers.clientes">Clientes em 1 ano</div>
                     </div>
-                    <div class="number-item animate animate-delay-1">
-                        <div class="number-value" data-counter="10" data-suffix="  dias úteis" data-suffix-i18n="home.numbers.diasUteis">0</div>
+                    <div class="number-item">
+                        <div class="number-value">10 <span class="number-unit" data-i18n="home.numbers.diasUteis">dias úteis</span></div>
                         <div class="number-label" data-i18n="home.stats.mediaAbertura">Média para abertura</div>
                     </div>
-                    <div class="number-item animate animate-delay-2">
-                        <div class="number-value" data-counter="26" data-prefix=" ">0</div>
+                    <div class="number-item">
+                        <div class="number-value">26</div>
                         <div class="number-label" data-i18n="home.numbers.estados">Estados atendidos</div>
                     </div>
-                    <div class="number-item animate animate-delay-3">
-                        <div class="number-value" data-counter="100" data-prefix="R$ " data-suffix="Mil" data-suffix-i18n="home.numbers.mil">0</div>
+                    <div class="number-item">
+                        <div class="number-value">R$ 100 <span class="number-unit" data-i18n="home.numbers.mil">Mil</span></div>
                         <div class="number-label" data-i18n="home.numbers.impostos">Em impostos recuperados</div>
                     </div>
                 </div>
@@ -402,7 +394,67 @@
     </main>
 
     <!-- JS -->
-    <script src="/js/main.js?v=12" defer></script>
-    <script src="/js/i18n.js?v=6" defer></script>
-</body>
-</html>
+    <footer class="footer" role="contentinfo">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="/" class="footer-logo">Vizier<span>.</span></a>
+            <p data-i18n="foot.brand">Contabilidade digital com atendimento humano. Simplificamos a gestão do seu negócio para você focar no que realmente importa.</p>
+            <div class="footer-social">
+              <a href="https://instagram.com/vizier.ec" target="_blank" rel="noopener noreferrer" aria-label="Instagram @vizier.ec">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+              </a>
+              <a href="https://api.whatsapp.com/send?phone=5511997965024" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg>
+              </a>
+            </div>
+          </div>
+          <div class="footer-links">
+            <h3 class="footer-title" data-i18n="nav.servicos">Serviços</h3>
+            <a href="/pages/abertura-de-empresa" data-i18n="svc.abertura.title">Abertura de Empresa</a>
+            <a href="/pages/contabilidade-mensal" data-i18n="svc.contabilidade.title">Contabilidade Mensal</a>
+            <a href="/pages/folha-de-pagamento" data-i18n="svc.folha.title">Folha de Pagamento</a>
+            <a href="/pages/declaracoes-fiscais" data-i18n="svc.declaracoes.title">Declarações Fiscais</a>
+          </div>
+          <div class="footer-links">
+            <h3 class="footer-title" data-i18n="foot.institucional">Institucional</h3>
+            <a href="/#sobre" data-i18n="foot.sobreNos">Sobre Nós</a>
+            <a href="/pages/faq" data-i18n="nav.faq">FAQ</a>
+            <a href="/pages/troque-de-contador" data-i18n="nav.troqueContador">Troque de Contador</a>
+            <a href="/pages/planos" data-i18n="nav.planos">Planos</a>
+          </div>
+          <div class="footer-contact">
+            <h3 class="footer-title" data-i18n="foot.contato">Contato</h3>
+            <p>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.5 19.5 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"></path></svg>
+              (11) 99796-5024
+            </p>
+            <p>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              <a href="mailto:contato@viziercontabilidade.com.br">contato@viziercontabilidade.com.br</a>
+            </p>
+            <p>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              Av. Paulista, 91, conj. 905, Bela Vista<br>São Paulo/SP, 01311-000
+            </p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>© <span data-year="">2026</span> Vizier Contabilidade. <span data-i18n="foot.direitos">Todos os direitos reservados.</span></p>
+          <div class="footer-legal">
+            <a href="/pages/politica-de-privacidade" data-i18n="foot.privacidade">Política de Privacidade (LGPD)</a>
+            <a href="/pages/termos-de-uso" data-i18n="foot.termos">Termos de Uso</a>
+          </div>
+        </div>
+        <div class="footer-credit">
+          <p><span data-i18n="foot.desenvolvido">Site desenvolvido por</span> <a href="https://www.linkedin.com/in/kaio-lopes-552817275" target="_blank" rel="noopener noreferrer">Kaio Lopes</a></p>
+        </div>
+      </div>
+    </footer>
+    <script src="/js/main.js?v=19" defer=""></script>
+
+<a href="https://api.whatsapp.com/send?phone=5511997965024&amp;text=Olá! Vim pelo site e gostaria de um orçamento.&amp;utm_source=site&amp;utm_medium=cta&amp;utm_campaign=orcamento" target="_blank" rel="noopener noreferrer" class="whatsapp-float" aria-label="Falar no WhatsApp" data-i18n-aria-label="common.falarWhatsapp" data-wa-msg="wa.orcamento">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path>
+      </svg>
+    </a></body></html>

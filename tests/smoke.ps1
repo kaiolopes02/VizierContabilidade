@@ -1,6 +1,6 @@
 # Smoke tests do site publicado (assets, headers e URLs).
 # Uso:
-#   1) npx wrangler pages dev --port 8788 --ip 127.0.0.1   (em outro terminal)
+#   1) powershell -File serve.ps1   (em outro terminal)
 #   2) powershell -File tests/smoke.ps1
 param([string]$Base = "http://127.0.0.1:8788")
 
@@ -37,16 +37,22 @@ Check "GET /.dev.vars (404)" "404" (Code "/.dev.vars")
 Check "GET /api/submit (Worker removido -> 404)" "404" (Code "/api/submit")
 Check "GET /robots.txt" "200" (Code "/robots.txt")
 Check "GET /sitemap.xml" "200" (Code "/sitemap.xml")
-Check "GET /nao-existe.html serve a pagina 404 customizada" "True" ((Body "/nao-existe.html") -match "Erro 404")
+Check "GET /nao-existe.html serve a pagina 404 customizada" "True" ((Body "/nao-existe.html") -match "Voltar para a")
 Check "GET /assets/icons/favicon-32.png" "200" (Code "/assets/icons/favicon-32.png")
+Check "GET /assets/images/logo-40.png" "200" (Code "/assets/images/logo-40.png")
+Check "GET /assets/images/og-vizier.png" "200" (Code "/assets/images/og-vizier.png")
+Check "GET /assets/fonts/newsreader-sub.woff2" "200" (Code "/assets/fonts/newsreader-sub.woff2")
 Check "GET /assets/images/Vitor-800.jpeg" "200" (Code "/assets/images/Vitor-800.jpeg")
 Check "GET /css/main.css" "200" (Code "/css/main.css")
 Check "GET /js/main.js" "200" (Code "/js/main.js")
+Check "GET /js/lang-boot.js" "200" (Code "/js/lang-boot.js")
 Check "GET /.well-known/security.txt" "200" (Code "/.well-known/security.txt")
 
 Write-Host "`n== B. Headers de seguranca ==" -ForegroundColor Cyan
 $head = (curl.exe -s -I "$Base/") -join "`n"
 Check "CSP sem script unsafe-inline" "True" ($head -notmatch "script-src[^;]*'unsafe-inline'")
+Check "CSP bloqueia handlers inline" "True" ($head -match "script-src-attr 'none'")
+Check "X-Permitted-Cross-Domain-Policies none" "True" ($head -match "X-Permitted-Cross-Domain-Policies: none")
 Check "CSP libera Web3Forms em connect-src e form-action" "True" (($head -match "connect-src[^;]*https://api\.web3forms\.com") -and ($head -match "form-action[^;]*https://api\.web3forms\.com"))
 Check "CSP libera hCaptcha" "True" (($head -match "https://hcaptcha\.com") -and ($head -match "https://\*\.hcaptcha\.com"))
 Check "HSTS 1 ano" "True" ($head -match "max-age=31536000")
